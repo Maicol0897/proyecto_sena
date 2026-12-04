@@ -1,31 +1,48 @@
+// src/views/auth/LoginView.jsx
+import AlertMessage from '../common/AlertMessage'
+import LoginHeader from './LoginHeader'
+import LoginFooter from './LoginFooter'
+import '../../styles/Login.css'
 import { useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { useAuth } from '../../hooks/useAuth'
-import { ROUTES } from '../../config/routes'
-import '../../styles/login.css'
 
-function LoginView() {
-    const [correo, setCorreo] = useState('')
-    const [clave, setClave] = useState('')
+const LoginView = () => {
+    /* Estados */
+    const [credentials, setCredentials] = useState({
+        email: '',
+        password: '',
+    })
     const [error, setError] = useState('')
-    const { login, estaAutenticado } = useAuth()
-    const navigate = useNavigate()
+    const [loading, setLoading] = useState(false)
+    /* funciones */
+    const handleChange = (e) => {
+        const {name, value} = e.target 
+        setCredentials((prev) => ({
+            ...prev,
+            [name]: value,
+        }))
+        if (error) setError('')
+    }
 
-    const manejarEnvio = (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault()
-        const resultado = login(correo, clave)
-
-        if (resultado.ok) {
-            navigate(ROUTES.DASHBOARD)
-        } else {
-            setError(resultado.mensaje)
+        if (!credentials.email || !credentials.password) {
+            setError('por favor complete todos los campos')
+            return
         }
-    }
 
-    if (estaAutenticado) {
-        return <Navigate to={ROUTES.DASHBOARD} replace />
+        setLoading(true)
+        setTimeout(() => {
+            setLoading(false)
+            if (
+                credentials.email === 'admin@coffeepark.com' &&
+                credentials.password === 'Admin123*'
+            ) {
+                alert('¡Login exitoso! (simulado)')
+            } else {
+                setError('Credenciales incorrectas')
+            }
+        }, 1000)
     }
-
     return (
         <div className="container-fluid vh-100 p-0">
             <div className="row h-100 g-0">
@@ -63,22 +80,28 @@ function LoginView() {
                 {/* columna derecha */}
                 <div className="col-12 col-lg-6 d-flex align-items-center justify-content-center p-4 bg-fondo">
                     <div className="login-grid-container">
-                        <header className="login-header">
-                            <h2>Inicia sesión</h2>
-                            <p>Accede a tu panel de control</p>
-                        </header>
+                        <LoginHeader />
+                        {error && (
+                            <AlertMessage
+                                type="danger"
+                                message={error}
+                                onClose={() => setError('')}
+                            />
+                        )}
 
-                        <form className="login-form" onSubmit={manejarEnvio}>
+                        <form className="login-form" onSubmit={handleSubmit}>
                             <div className="field-group">
                                 <label htmlFor="email">Correo Electrónico</label>
                                 <input
                                     type="email"
                                     id="email"
+                                    name="email"
                                     className="form-control-custom"
                                     placeholder="correo@bakeadmin.com"
-                                    value={correo}
-                                    onChange={(e) => setCorreo(e.target.value)}
-                                    required
+                                    value={credentials.email}
+                                    onChange={handleChange}
+                                    disabled={loading}
+                                    autoComplete='off'
                                 />
                             </div>
 
@@ -90,32 +113,24 @@ function LoginView() {
                                 <input
                                     type="password"
                                     id="password"
+                                    name="password"
                                     className="form-control-custom"
                                     placeholder="••••••••"
-                                    value={clave}
-                                    onChange={(e) => setClave(e.target.value)}
-                                    required
+                                    value={credentials.password}
+                                    onChange={handleChange}
+                                    disabled={loading}
+                                    autoComplete='off'
                                 />
                             </div>
 
-                            {error && <div className="alert alert-danger py-2 mb-0">{error}</div>}
-
-                            <button type="submit" className="btn-primary-custom">
-                                Ingresar <span>&rarr;</span>
+                            <button type="submit" 
+                            className="btn-primary-custom"
+                            disabled={loading}>
+                                {loading ? 'Ingresando...' : 'Ingresar'}
                             </button>
                         </form>
 
-                        <footer className="login-footer">
-                            <p className="m-0 texto-gris">¿Eres cliente nuevo? <Link to={ROUTES.REGISTER} className="btn-secundary-custom">Regístrate aquí</Link></p>
-
-                            <div className="divider">
-                                <span>o continúa sin cuenta</span>
-                            </div>
-
-                            <Link to={ROUTES.MENU} className="btn-secondary-custom">
-                                <span>☕</span> Ver menú y Realizar Pedidos (sin cuenta)
-                            </Link>
-                        </footer>
+                        <LoginFooter />
                     </div>
                 </div>
             </div>
