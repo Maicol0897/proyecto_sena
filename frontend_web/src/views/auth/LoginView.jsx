@@ -5,7 +5,7 @@ import LoginFooter from './LoginFooter'
 import '../../styles/Login.css'
 import { useState } from 'react'
 
-const LoginView = () => {
+const LoginView = ({onLogin}) => {
     /* Estados */
     const [credentials, setCredentials] = useState({
         email: '',
@@ -37,7 +37,7 @@ const LoginView = () => {
                 credentials.email === 'admin@coffeepark.com' &&
                 credentials.password === 'Admin123*'
             ) {
-                alert('¡Login exitoso! (simulado)')
+                onLogin({ nombre: 'Duberney Soto Vera', rol: 'administrador'})
             } else {
                 setError('Credenciales incorrectas')
             }
