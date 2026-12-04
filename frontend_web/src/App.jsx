@@ -1,11 +1,12 @@
 // src/App.jsx
 import './App.css'
+import './styles/common.css'
+import LoginView from './views/auth/LoginView'
 
 function App() {
   return (
     <div>
-      <h1>Sistema de Información Web</h1>
-      <p>Configuración inicial completada</p>
+      <LoginView />
     </div>
   )
 }
