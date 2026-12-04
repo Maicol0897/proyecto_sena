@@ -3,11 +3,46 @@ import AlertMessage from '../common/AlertMessage'
 import LoginHeader from './LoginHeader'
 import LoginFooter from './LoginFooter'
 import '../../styles/Login.css'
+import { useState } from 'react'
 
 const LoginView = () => {
-    // error de mentira para ver la alerta
-    const errorSimulado = 'Este es un mensaje de error de prueba'
+    /* Estados */
+    const [credentials, setCredentials] = useState({
+        email: '',
+        password: '',
+    })
+    const [error, setError] = useState('')
+    const [loading, setLoading] = useState(false)
+    /* funciones */
+    const handleChange = (e) => {
+        const {name, value} = e.target 
+        setCredentials((prev) => ({
+            ...prev,
+            [name]: value,
+        }))
+        if (error) setError('')
+    }
 
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        if (!credentials.email || !credentials.password) {
+            setError('por favor complete todos los campos')
+            return
+        }
+
+        setLoading(true)
+        setTimeout(() => {
+            setLoading(false)
+            if (
+                credentials.email === 'admin@coffeepark.com' &&
+                credentials.password === 'Admin123*'
+            ) {
+                alert('¡Login exitoso! (simulado)')
+            } else {
+                setError('Credenciales incorrectas')
+            }
+        }, 1000)
+    }
     return (
         <div className="container-fluid vh-100 p-0">
             <div className="row h-100 g-0">
@@ -46,14 +81,15 @@ const LoginView = () => {
                 <div className="col-12 col-lg-6 d-flex align-items-center justify-content-center p-4 bg-fondo">
                     <div className="login-grid-container">
                         <LoginHeader />
+                        {error && (
+                            <AlertMessage
+                                type="danger"
+                                message={error}
+                                onClose={() => setError('')}
+                            />
+                        )}
 
-                        <AlertMessage
-                            type="danger"
-                            message={errorSimulado}
-                            onClose={() => alert('Cerrar alerta')}
-                        />
-
-                        <form className="login-form">
+                        <form className="login-form" onSubmit={handleSubmit}>
                             <div className="field-group">
                                 <label htmlFor="email">Correo Electrónico</label>
                                 <input
@@ -62,6 +98,10 @@ const LoginView = () => {
                                     name="email"
                                     className="form-control-custom"
                                     placeholder="correo@bakeadmin.com"
+                                    value={credentials.email}
+                                    onChange={handleChange}
+                                    disabled={loading}
+                                    autoComplete='off'
                                 />
                             </div>
 
@@ -76,11 +116,17 @@ const LoginView = () => {
                                     name="password"
                                     className="form-control-custom"
                                     placeholder="••••••••"
+                                    value={credentials.password}
+                                    onChange={handleChange}
+                                    disabled={loading}
+                                    autoComplete='off'
                                 />
                             </div>
 
-                            <button type="button" className="btn-primary-custom">
-                                Ingresar <span>&rarr;</span>
+                            <button type="submit" 
+                            className="btn-primary-custom"
+                            disabled={loading}>
+                                {loading ? 'Ingresando...' : 'Ingresar'}
                             </button>
                         </form>
 
