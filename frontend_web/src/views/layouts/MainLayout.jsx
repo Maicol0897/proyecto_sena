@@ -78,7 +78,7 @@ const MainLayout = ({ usuario, onLogout }) => {
                 </header>
 
                 <main className="flex-grow-1">
-                    {seccion === 'inicio' && <DashboardView />}
+                    {seccion === 'inicio' && <DashboardView usuario={usuario} onCambiar={setSeccion}/>}
                     {seccion !== 'inicio' && (
                         <p className="p-4">
                             {TITULOS[seccion]}: vista en construcción

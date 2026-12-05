@@ -1,0 +1,24 @@
+.contenido-interno {
+    max-width: 1440px;
+}
+
+.migas {
+    font-size: 12px;
+    line-height: 16px;
+    color: #7A6873;
+    --bs-breadcrumb-item-padding-x: 4px;
+    --bs-breadcrumb-divider-color: #7A6873;
+    --bs-breadcrumb-item-active-color: #7A6873;
+}
+
+.text-vino-oscuro { color: var(--vino-oscuro); }
+.text-vino { color: var(--vino); }
+.text-vino-medio { color: var(--vino-medio); }
+.text-gris { color: var(--texto-gris); }
+.bg-acento { background-color: var(--acento); }
+.fw-black { font-weight: 900; }
+
+.icono-tarjeta {
+    width: 44px;
+    height: 44px;
+}
