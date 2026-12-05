@@ -34,6 +34,19 @@ const MainLayout = ({ usuario, onLogout }) => {
 
                     <div className="panel-acciones ms-auto d-flex align-items-center">
                         <span className="pastilla-sincronizado d-inline-flex align-items-center gap-2">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+                            </svg>
                             Sincronizado
                         </span>
 
@@ -55,6 +68,7 @@ const MainLayout = ({ usuario, onLogout }) => {
                                 <path d="M10.268 21a2 2 0 0 0 3.464 0" />
                                 <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
                             </svg>
+                            <span className="campana-contador position-absolute d-flex align-items-center justify-content-center">4</span>
                         </button>
 
                         <div className="text-end d-none d-md-block">
@@ -70,6 +84,21 @@ const MainLayout = ({ usuario, onLogout }) => {
                             className="btn-cerrar-sesion d-flex align-items-center gap-2"
                             onClick={onLogout}
                         >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <path d="m16 17 5-5-5-5" />
+                                <path d="M21 12H9" />
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            </svg>
                             <span className="d-none d-sm-inline">
                                 Cerrar sesión
                             </span>
@@ -78,13 +107,21 @@ const MainLayout = ({ usuario, onLogout }) => {
                 </header>
 
                 <main className="flex-grow-1">
-                    {seccion === 'inicio' && <DashboardView usuario={usuario} onCambiar={setSeccion}/>}
+                    {seccion === 'inicio' && (
+                        <DashboardView
+                            usuario={usuario}
+                            onCambiar={setSeccion}
+                        />
+                    )}
                     {seccion !== 'inicio' && (
                         <p className="p-4">
                             {TITULOS[seccion]}: vista en construcción
                         </p>
                     )}
                 </main>
+                <footer className="bg-white border-top text-center py-3 small text-gris">
+                    BakeAdmin v2.0 · Coffee Park · Operación offline habilitada
+                </footer>
             </div>
         </div>
     )

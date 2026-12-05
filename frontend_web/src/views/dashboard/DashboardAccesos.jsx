@@ -1,7 +1,7 @@
 // src/views/dashboard/DashboardAccesos.jsx
 const DashboardAccesos = ({ accesos, onIr }) => {
     return (
-        <div className="card bg-white border rounded-4">
+        <div className="card bg-white border rounded-4 h-100">
             <div className="card-body p-3 p-md-4 d-flex flex-column gap-3">
                 <p className="card-title mb-0">Accesos rápidos</p>
                 <div className="d-flex flex-column gap-3">
