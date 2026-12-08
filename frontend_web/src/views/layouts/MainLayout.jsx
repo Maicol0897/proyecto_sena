@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import Navbar from '../common/Navbar'
 import DashboardView from '../dashboard/DashboardView'
+import UsersView from '../dashboard/UsersView'
 
 const TITULOS = {
     inicio: 'Inicio',
@@ -113,7 +114,8 @@ const MainLayout = ({ usuario, onLogout }) => {
                             onCambiar={setSeccion}
                         />
                     )}
-                    {seccion !== 'inicio' && (
+                    {seccion === 'usuarios' && <UsersView />}
+                    {seccion !== 'inicio' && seccion !== 'usuarios' && (
                         <p className="p-4">
                             {TITULOS[seccion]}: vista en construcción
                         </p>
