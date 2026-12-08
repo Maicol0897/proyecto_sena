@@ -4,6 +4,7 @@ import LoginHeader from './LoginHeader'
 import LoginFooter from './LoginFooter'
 import '../../styles/Login.css'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 const LoginView = ({onLogin}) => {
     /* Estados */
@@ -108,7 +109,7 @@ const LoginView = ({onLogin}) => {
                             <div className="field-group">
                                 <div className="label-row">
                                     <label htmlFor="password">Contraseña</label>
-                                    <a href="#" className="forgot-link">¿Olvidaste tu contraseña?</a>
+                                    <Link to="/recuperar" className="forgot-link">¿Olvidaste tu contraseña?</Link>
                                 </div>
                                 <input
                                     type="password"

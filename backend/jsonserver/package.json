@@ -1,0 +1,12 @@
+{
+  "name": "bakeadmin-api-falsa",
+  "version": "1.0.0",
+  "description": "API falsa con JSON Server para el CRUD de usuarios de BakeAdmin",
+  "private": true,
+  "scripts": {
+    "start": "json-server --watch db.json --port 3000"
+  },
+  "dependencies": {
+    "json-server": "^0.17.4"
+  }
+}

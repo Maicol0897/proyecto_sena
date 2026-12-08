@@ -1,0 +1,84 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "nombre": "Duberney Soto Vera",
+      "correo": "admin@coffeepark.com",
+      "rol": "Administrador",
+      "sede": "Sin sede",
+      "estado": "Activo",
+      "fechaRegistro": "2026-11-02"
+    },
+    {
+      "id": 2,
+      "nombre": "Laura Martínez",
+      "correo": "admin@bakeadmin.com",
+      "rol": "Administrador",
+      "sede": "Sin sede",
+      "estado": "Activo",
+      "fechaRegistro": "2026-11-02"
+    },
+    {
+      "id": 3,
+      "nombre": "Andrés Rojas",
+      "correo": "gerente@bakeadmin.com",
+      "rol": "Gerente de sede",
+      "sede": "Coffee Park Centro",
+      "estado": "Activo",
+      "fechaRegistro": "2026-11-05"
+    },
+    {
+      "id": 4,
+      "nombre": "María Gómez",
+      "correo": "cajera@bakeadmin.com",
+      "rol": "Cajera",
+      "sede": "Coffee Park Centro",
+      "estado": "Activo",
+      "fechaRegistro": "2026-11-05"
+    },
+    {
+      "id": 5,
+      "nombre": "Santiago Cárdenas",
+      "correo": "cocinero@bakeadmin.com",
+      "rol": "Cocinero",
+      "sede": "Planta de producción",
+      "estado": "Activo",
+      "fechaRegistro": "2026-11-10"
+    },
+    {
+      "id": 6,
+      "nombre": "Carlos Pérez",
+      "correo": "domiciliario@bakeadmin.com",
+      "rol": "Repartidor",
+      "sede": "Coffee Park Centro",
+      "estado": "Inactivo",
+      "fechaRegistro": "2026-11-12"
+    },
+    {
+      "id": 7,
+      "nombre": "Maicol Ortiz",
+      "correo": "mesero@bakeadmin.com",
+      "rol": "Mesero",
+      "sede": "Coffee Park Norte",
+      "estado": "Activo",
+      "fechaRegistro": "2026-11-15"
+    },
+    {
+      "correo": "maicol@coffeepark.com",
+      "password": "Maicol123*",
+      "correoRecuperacion": "admin@coffeepark.com",
+      "rol": "Cocinero",
+      "sede": "Planta de producción",
+      "estado": "Activo",
+      "nombres": "Maicol Esneider",
+      "apellidos": "Ortiz",
+      "tipoDocumento": "CC",
+      "documento": "1012373924",
+      "telefono": "3108797564",
+      "direccion": "Cl 71c Sur #89a-14",
+      "nombre": "Maicol Esneider Ortiz",
+      "fechaRegistro": "2026-12-08",
+      "id": 8
+    }
+  ]
+}
