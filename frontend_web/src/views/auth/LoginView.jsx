@@ -35,7 +35,7 @@ const LoginView = ({onLogin}) => {
         setTimeout(() => {
             setLoading(false)
             if (
-                credentials.email === 'admin@coffeepark.com' &&
+                credentials.email === 'duberney.soto@coffeepark.com' &&
                 credentials.password === 'Admin123*'
             ) {
                 onLogin({ nombre: 'Duberney Soto Vera', rol: 'administrador'})
