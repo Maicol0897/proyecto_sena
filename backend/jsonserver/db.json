@@ -3,7 +3,7 @@
     {
       "id": 1,
       "nombre": "Duberney Soto Vera",
-      "correo": "admin@coffeepark.com",
+      "correo": "duberney.soto@coffeepark.com",
       "rol": "Administrador",
       "sede": "Sin sede",
       "estado": "Activo",
@@ -12,7 +12,7 @@
     {
       "id": 2,
       "nombre": "Laura Martínez",
-      "correo": "admin@bakeadmin.com",
+      "correo": "laura.martinez@coffeepark.com",
       "rol": "Administrador",
       "sede": "Sin sede",
       "estado": "Activo",
@@ -21,7 +21,7 @@
     {
       "id": 3,
       "nombre": "Andrés Rojas",
-      "correo": "gerente@bakeadmin.com",
+      "correo": "andres.rojas@coffeepark.com",
       "rol": "Gerente de sede",
       "sede": "Coffee Park Centro",
       "estado": "Activo",
@@ -30,7 +30,7 @@
     {
       "id": 4,
       "nombre": "María Gómez",
-      "correo": "cajera@bakeadmin.com",
+      "correo": "maria.gomez@coffeepark.com",
       "rol": "Cajera",
       "sede": "Coffee Park Centro",
       "estado": "Activo",
@@ -39,7 +39,7 @@
     {
       "id": 5,
       "nombre": "Santiago Cárdenas",
-      "correo": "cocinero@bakeadmin.com",
+      "correo": "santiago.cardenas@coffeepark.com",
       "rol": "Cocinero",
       "sede": "Planta de producción",
       "estado": "Activo",
@@ -48,7 +48,7 @@
     {
       "id": 6,
       "nombre": "Carlos Pérez",
-      "correo": "domiciliario@bakeadmin.com",
+      "correo": "carlos.perez@coffeepark.com",
       "rol": "Repartidor",
       "sede": "Coffee Park Centro",
       "estado": "Inactivo",
@@ -57,7 +57,7 @@
     {
       "id": 7,
       "nombre": "Maicol Ortiz",
-      "correo": "mesero@bakeadmin.com",
+      "correo": "maicol.ortiz@coffeepark.com",
       "rol": "Mesero",
       "sede": "Coffee Park Norte",
       "estado": "Activo",

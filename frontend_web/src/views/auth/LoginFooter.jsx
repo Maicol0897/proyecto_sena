@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom'
 
 const LoginFooter = ({
-    emailDemo = 'admin@coffeepark.com',
+    emailDemo = 'duberney.soto@coffeepark.com',
     passwordDemo = 'Admin123*',
 }) => {
     return (
