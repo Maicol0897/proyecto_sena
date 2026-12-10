@@ -1,0 +1,291 @@
+/* Registro y recuperar contraseña */
+.auth-pantalla {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+    .auth-pantalla {
+        grid-template-columns: 1.05fr 0.95fr;
+    }
+}
+
+.auth-izq {
+    background-color: #350b1a;
+    color: #ffffff;
+    padding: 48px;
+}
+
+.auth-bola-a {
+    top: -96px;
+    left: -96px;
+    width: 320px;
+    height: 320px;
+    background: rgba(116, 27, 61, 0.5);
+    pointer-events: none;
+}
+
+.auth-bola-b {
+    top: 33.333%;
+    right: -80px;
+    width: 288px;
+    height: 288px;
+    background: rgba(242, 124, 134, 0.2);
+    pointer-events: none;
+}
+
+.auth-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    object-fit: contain;
+}
+
+.auth-nombre {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+.auth-eslogan {
+    font-size: 12px;
+    line-height: 16px;
+    color: #f6b4b8;
+}
+
+.auth-mensaje {
+    max-width: 576px;
+}
+
+.auth-etiqueta {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: #f27c86;
+}
+
+.auth-titulo {
+    font-size: 60px;
+    font-weight: 900;
+    line-height: 0.95;
+    color: #ffffff;
+}
+
+.auth-titulo-2 {
+    color: #f27c86;
+}
+
+.auth-texto {
+    font-size: 18px;
+    line-height: 1.625;
+    color: rgba(246, 180, 184, 0.8);
+    max-width: 448px;
+}
+
+.auth-pie {
+    font-size: 12px;
+    line-height: 16px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.auth-der {
+    background: #fcf8f9;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+@media (min-width: 640px) {
+    .auth-der {
+        padding: 40px;
+    }
+}
+
+.auth-caja {
+    width: 100%;
+    max-width: 576px;
+}
+
+.auth-volver {
+    min-height: 44px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #741b3d;
+    text-decoration: none;
+}
+
+.auth-h1 {
+    font-size: 30px;
+    line-height: 36px;
+    font-weight: 900;
+    color: #321525;
+}
+
+.auth-descripcion {
+    font-size: 14px;
+    line-height: 20px;
+    color: #7a6873;
+    margin: 4px 0 24px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.auth-seccion {
+    background: #ffffff;
+    border: 1px solid rgba(116, 27, 61, 0.14);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.auth-seccion-titulo {
+    font-size: 18px;
+    line-height: 27px;
+    font-weight: 900;
+    color: #321525;
+    margin-bottom: 16px;
+}
+
+.auth-grilla {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+@media (min-width: 640px) {
+    .auth-grilla {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.auth-ancho-completo {
+    grid-column: 1 / -1;
+}
+
+.auth-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.auth-label {
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 500;
+    color: #321525;
+}
+
+.auth-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    font-size: 14px;
+    color: #321525;
+    background: #f2eef1;
+    border: 1px solid rgba(116, 27, 61, 0.14);
+    border-radius: 8px;
+    outline: none;
+}
+
+.auth-input:focus {
+    border-color: #96244f;
+    box-shadow: 0 0 0 3px rgba(150, 36, 79, 0.5);
+}
+
+.auth-btn {
+    width: 100%;
+    height: 48px;
+    background: #741b3d;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.auth-btn:hover {
+    background: #350b1a;
+    color: #ffffff;
+}
+
+.auth-pie-form {
+    text-align: center;
+    font-size: 14px;
+    color: #7a6873;
+    margin: 0;
+}
+
+.auth-enlace {
+    font-weight: 700;
+    color: #741b3d;
+    text-decoration: none;
+}
+
+.auth-enlace:hover {
+    text-decoration: underline;
+}
+
+.auth-icono-mensaje {
+    width: 56px;
+    height: 56px;
+    background: #fce8ea;
+    color: #741b3d;
+    margin-bottom: 20px;
+}
+
+.auth-icono-exito {
+    width: 80px;
+    height: 80px;
+    background: #dbfce7;
+    color: #008236;
+    margin-bottom: 20px;
+}
+
+.auth-paso {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #96244f;
+}
+
+.auth-input-grande {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    font-size: 14px;
+    border: 0;
+    border-radius: 12px;
+    background: #f2eef1;
+    margin-bottom: 16px;
+}
+
+.auth-btn-grande {
+    width: 100%;
+    height: 48px;
+    background: #741b3d;
+    color: #ffffff;
+    border: 0;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.auth-btn-grande:hover {
+    background: #350b1a;
+    color: #ffffff;
+}

@@ -1,0 +1,183 @@
+// src/views/dashboard/UserForm.jsx
+import { useState } from 'react'
+
+const ROLES = ['Administrador', 'Gerente de sede', 'Cocinero', 'Mesero', 'Repartidor', 'Cliente']
+const SEDES = ['Sin sede', 'Planta de producción', 'Coffee Park Centro', 'Coffee Park Norte']
+const DOCUMENTOS = ['CC', 'CE', 'TI', 'PP', 'NIT']
+
+const VACIO = {
+    correo: '',
+    password: '',
+    correoRecuperacion: '',
+    rol: 'Administrador',
+    sede: 'Sin sede',
+    estado: 'Activo',
+    nombres: '',
+    apellidos: '',
+    tipoDocumento: 'CC',
+    documento: '',
+    telefono: '',
+    direccion: '',
+}
+
+/* Componente */
+const UserForm = ({ user, error, onSave, onClose }) => {
+    // si llega user estamos editando, si no, creando
+    const [form, setForm] = useState(
+        user ? { ...VACIO, ...user, nombres: user.nombres ?? user.nombre } : VACIO
+    )
+
+    // la sede no aplica para cliente ni administrador
+    const sinSede = form.rol === 'Cliente' || form.rol === 'Administrador'
+
+    const handleChange = (e) => {
+        const { name, value } = e.target
+        setForm((prev) => ({ ...prev, [name]: value }))
+    }
+
+    const handleGuardar = () => {
+        const nombre = (form.nombres + ' ' + form.apellidos).trim()
+        onSave({ ...form, nombre, sede: sinSede ? 'Sin sede' : form.sede })
+    }
+
+    return (
+        <>
+            <div className="modal d-block" tabIndex="-1">
+                <div className="modal-dialog modal-dialog-centered ventana-768">
+                    <div className="modal-content ventana ventana-alta d-flex flex-column">
+                        <button
+                            type="button"
+                            className="ventana-cerrar d-flex align-items-center justify-content-center p-0"
+                            aria-label="Cerrar"
+                            onClick={onClose}
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M18 6 6 18" />
+                                <path d="m6 6 12 12" />
+                            </svg>
+                        </button>
+
+                        <h2 className="ventana-titulo mb-0">{user ? 'Editar usuario' : 'Nuevo usuario'}</h2>
+
+                        {error && <div className="alert alert-danger py-2 mb-0">{error}</div>}
+
+                        <form className="d-flex flex-column gap-4" onSubmit={(e) => e.preventDefault()}>
+                            <div className="caja-seccion">
+                                <p className="titulo-seccion">Acceso</p>
+                                <div className="row g-3">
+                                    <div className="col-12 col-md-6">
+                                        <div className="campo d-flex flex-column">
+                                            <label className="etiqueta">Correo (login)</label>
+                                            <input type="email" name="correo" className="entrada" placeholder="correo@bakeadmin.com" value={form.correo} onChange={handleChange} />
+                                        </div>
+                                    </div>
+                                    <div className="col-12 col-md-6">
+                                        <div className="campo d-flex flex-column">
+                                            <label className="etiqueta">Contraseña</label>
+                                            <input type="password" name="password" className="entrada" placeholder="••••••••" value={form.password} onChange={handleChange} />
+                                        </div>
+                                    </div>
+                                    <div className="col-12 col-md-6">
+                                        <div className="campo d-flex flex-column">
+                                            <label className="etiqueta">Correo de recuperación</label>
+                                            <input type="email" name="correoRecuperacion" className="entrada" placeholder="recuperacion@correo.com" value={form.correoRecuperacion} onChange={handleChange} />
+                                        </div>
+                                    </div>
+                                    <div className="col-12 col-md-6">
+                                        <div className="campo d-flex flex-column">
+                                            <label className="etiqueta">Rol</label>
+                                            <select name="rol" className="entrada" value={form.rol} onChange={handleChange}>
+                                                {ROLES.map((r) => (
+                                                    <option key={r} value={r}>{r}</option>
+                                                ))}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    {!sinSede && (
+                                        <div className="col-12 col-md-6">
+                                            <div className="campo d-flex flex-column">
+                                                <label className="etiqueta">Sede</label>
+                                                <select name="sede" className="entrada" value={form.sede} onChange={handleChange}>
+                                                    {SEDES.map((s) => (
+                                                        <option key={s} value={s}>{s}</option>
+                                                    ))}
+                                                </select>
+                                            </div>
+                                        </div>
+                                    )}
+                                    <div className="col-12 col-md-6">
+                                        <div className="campo d-flex flex-column">
+                                            <label className="etiqueta">Estado</label>
+                                            <select name="estado" className="entrada" value={form.estado} onChange={handleChange}>
+                                                <option value="Activo">Activo</option>
+                                                <option value="Inactivo">Inactivo</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="caja-seccion">
+                                <p className="titulo-seccion">Información complementaria</p>
+                                <div className="row g-3">
+                                    <div className="col-12 col-md-6">
+                                        <div className="campo d-flex flex-column">
+                                            <label className="etiqueta">Nombres</label>
+                                            <input type="text" name="nombres" className="entrada" placeholder="Nombres" value={form.nombres} onChange={handleChange} />
+                                        </div>
+                                    </div>
+                                    <div className="col-12 col-md-6">
+                                        <div className="campo d-flex flex-column">
+                                            <label className="etiqueta">Apellidos</label>
+                                            <input type="text" name="apellidos" className="entrada" placeholder="Apellidos" value={form.apellidos} onChange={handleChange} />
+                                        </div>
+                                    </div>
+                                    <div className="col-12 col-md-6">
+                                        <div className="campo d-flex flex-column">
+                                            <label className="etiqueta">Tipo de documento</label>
+                                            <select name="tipoDocumento" className="entrada" value={form.tipoDocumento} onChange={handleChange}>
+                                                {DOCUMENTOS.map((d) => (
+                                                    <option key={d} value={d}>{d}</option>
+                                                ))}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div className="col-12 col-md-6">
+                                        <div className="campo d-flex flex-column">
+                                            <label className="etiqueta">Número de documento</label>
+                                            <input type="text" name="documento" className="entrada" placeholder="1234567890" value={form.documento} onChange={handleChange} />
+                                        </div>
+                                    </div>
+                                    <div className="col-12 col-md-6">
+                                        <div className="campo d-flex flex-column">
+                                            <label className="etiqueta">Teléfono</label>
+                                            <input type="tel" name="telefono" className="entrada" placeholder="300 000 0000" value={form.telefono} onChange={handleChange} />
+                                        </div>
+                                    </div>
+                                    <div className="col-12 col-md-6">
+                                        <div className="campo d-flex flex-column">
+                                            <label className="etiqueta">Dirección</label>
+                                            <input type="text" name="direccion" className="entrada" placeholder="Dirección" value={form.direccion} onChange={handleChange} />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="aviso-ambar">
+                                Un usuario con operaciones registradas no puede cambiar de sede; cree otro usuario para la nueva sede.
+                            </div>
+                        </form>
+
+                        <div className="d-flex flex-column-reverse flex-sm-row justify-content-sm-end gap-2">
+                            <button type="button" className="btn-cancelar" onClick={onClose}>Cancelar</button>
+                            <button type="button" className="btn-primario" onClick={handleGuardar}>Guardar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div className="modal-backdrop show"></div>
+        </>
+    )
+}
+
+export default UserForm
