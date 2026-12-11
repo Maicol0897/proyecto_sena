@@ -18,12 +18,14 @@ const Volver = () => (
 /* Componente */
 const RecoverView = () => {
     // paso 1: pedir correo, 2: nueva contraseña, 3: listo
+    // EL PASO ACTUAL: 1 PIDE EL CORREO, 2 LA NUEVA CLAVE Y 3 EL EXITO
     const [paso, setPaso] = useState(1)
     const [correo, setCorreo] = useState('')
     const [clave, setClave] = useState('')
     const [confirmar, setConfirmar] = useState('')
     const [error, setError] = useState('')
 
+    // PASO 1: SOLO SIMULA EL ENVIO DEL ENLACE, NO ENVIA CORREO REAL
     const enviarEnlace = (e) => {
         e.preventDefault()
         if (!correo) {
@@ -34,6 +36,7 @@ const RecoverView = () => {
         setPaso(2)
     }
 
+    // PASO 2: REVISA QUE LAS DOS CLAVES SEAN IGUALES, NO CAMBIA NADA EN LA API
     const actualizar = (e) => {
         e.preventDefault()
         if (!clave || clave !== confirmar) {

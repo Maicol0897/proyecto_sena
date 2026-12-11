@@ -1,9 +1,13 @@
 // src/config/api.js
+// AQUI ESTA LA DIRECCION DE LA API, SI CAMBIA SOLO SE EDITA AQUI
 const API_CONFIG = { 
+    // DIRECCION DONDE CORRE EL JSON SERVER
     BASE_URL:'http://localhost:3000', 
+    // RUTAS DE LA API, USERS ES LA LISTA DE USUARIOS
     ENDPOINTS: { 
         USERS: '/users'
     },
 }
 
+// SE EXPORTA PARA USARLO EN OTROS ARCHIVOS
 export default API_CONFIG
