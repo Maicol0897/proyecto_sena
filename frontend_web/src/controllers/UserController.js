@@ -17,9 +17,10 @@ const UserController = {
 
     async createUser(user, onSuccess, onError) {
         // los campos obligatorios se revisan antes de pedir
-        // SI FALTA NOMBRE, CORREO O ROL SE AVISA Y NO SE CONTINUA
-        if (!user.nombre || !user.correo || !user.rol) {
-            onError('Completa nombre, correo y rol')
+        // SI FALTA ALGUN CAMPO OBLIGATORIO SE AVISA Y NO SE CONTINUA
+        if (!user.correo || !user.password || !user.correoRecuperacion || !user.rol || !user.sede || !user.estado || !user.nombres
+            || !user.apellidos || !user.tipoDocumento || !user.documento) {
+            onError('Completa todos los campos obligatorios')
             return
         }
         // SI LOS CAMPOS ESTAN COMPLETOS SE LE PIDE AL MODEL CREAR EL USUARIO
