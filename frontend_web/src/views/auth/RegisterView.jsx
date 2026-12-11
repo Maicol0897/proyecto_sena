@@ -20,9 +20,12 @@ const VACIO = {
 
 /* Componente */
 const RegisterView = () => {
+    // REUTILIZA LA CREACION DE USUARIOS DEL HOOK
     const { createUser } = useUsers()
+    // LO QUE SE ESCRIBE EN EL FORMULARIO
     const [form, setForm] = useState(VACIO)
     const [error, setError] = useState('')
+    // TRUE CUANDO LA CUENTA SE CREO BIEN, MUESTRA EL MENSAJE DE EXITO
     const [creada, setCreada] = useState(false)
 
     const handleChange = (e) => {
@@ -31,6 +34,7 @@ const RegisterView = () => {
         if (error) setError('')
     }
 
+    // SE EJECUTA AL PRESIONAR CREAR CUENTA
     const handleSubmit = (e) => {
         e.preventDefault()
         if (!form.correo || !form.password || !form.nombres) {
@@ -38,6 +42,7 @@ const RegisterView = () => {
             return
         }
         // el cliente nuevo siempre queda con rol Cliente
+        // EL CLIENTE NUEVO SIEMPRE QUEDA CON ROL CLIENTE, SIN SEDE Y ACTIVO
         const nuevo = {
             ...form,
             nombre: (form.nombres + ' ' + form.apellidos).trim(),
@@ -45,6 +50,7 @@ const RegisterView = () => {
             sede: 'Sin sede',
             estado: 'Activo',
         }
+        // SI SALE BIEN MUESTRA EL EXITO, SI SALE MAL MUESTRA EL ERROR
         createUser(nuevo, () => setCreada(true), (msg) => setError(msg))
     }
 

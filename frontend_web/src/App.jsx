@@ -9,10 +9,13 @@ import RecoverView from './views/auth/RecoverView'
 import MainLayout from './views/layouts/MainLayout'
 
 function App() {
+    // USUARIO QUE INICIO SESION, NULL SI NO HAY NINGUNO
     const [usuario, setUsuario] = useState(null)
 
+    // LO QUE SE DIBUJA EN PANTALLA
     return (
         <Routes>
+            {/* RUTA PRINCIPAL: SI HAY USUARIO MUESTRA EL PANEL, SI NO EL LOGIN */}
             <Route
                 path="/"
                 element={
@@ -23,8 +26,11 @@ function App() {
                     )
                 }
             />
+            {/* PANTALLA DE REGISTRO */}
             <Route path="/registro" element={<RegisterView />} />
+            {/* PANTALLA DE RECUPERAR CONTRASENA */}
             <Route path="/recuperar" element={<RecoverView />} />
+            {/* CUALQUIER OTRA RUTA VUELVE AL INICIO */}
             <Route path="*" element={<Navigate to="/" />} />
         </Routes>
     )
