@@ -34,6 +34,7 @@ const useUsers = () => {
     // al abrir la pantalla carga la lista una sola vez
     // LOS CORCHETES VACIOS [] HACEN QUE SOLO CORRA UNA VEZ
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         loadUsers()
     }, [])
 
